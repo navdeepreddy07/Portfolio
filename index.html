@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>Navadeep Reddy Palleboina | AI & Machine Learning</title>
+<meta name="description" content="Portfolio of Navadeep Reddy Palleboina, B.Tech CSE (AI & ML) student at Dhanekula Institute of Engineering & Technology, focused on Python, data analysis, and machine learning.">
+<meta property="og:title" content="Navadeep Reddy Palleboina | AI &amp; Machine Learning">
+<meta property="og:description" content="Projects in data analysis and machine learning by a B.Tech CSE (AI &amp; ML) student.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#080808;
+  --ink:#151515;
+  --paper:#f0efe9;
+  --white:#f7f7f3;
+  --muted:#a6a6a0;
+  --gray:#777;
+  --silver:#c7c7c1;
+  --silver-glow:rgba(218,218,207,0.15);
+  --line:rgba(255,255,255,.14);
+  --darkline:rgba(15,15,15,.14);
+  --max:1220px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--black);color:var(--white);font-family:Manrope,Arial,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid #d7d7ce;outline-offset:4px}
+button{font:inherit}
+::selection{background:#d7d7ce;color:#111}
+.mono,.eyebrow,.micro,.nav a,.index,.tag,.cert-top,.cert-meta,.cert-button,.section-id{font-family:"DM Mono",monospace;text-transform:uppercase;letter-spacing:.1em}
+.wrap{width:min(var(--max),calc(100% - 64px));margin:auto}
+
+.noise{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E")}
+
+header{position:fixed;z-index:60;top:0;left:0;right:0;height:76px;background:rgba(8,8,8,.75);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.09)}
+.nav{height:100%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:1.08rem;font-weight:800;letter-spacing:-.07em}
+.logo span{color:#a7a79f}
+.navlinks{display:flex;align-items:center;gap:30px}
+.navlinks a{font-size:.62rem;color:#b6b6b0;transition:color .25s}
+.navlinks a:hover{color:white}
+.navlinks .navcontact{border:1px solid rgba(255,255,255,.35);padding:10px 14px;color:white;transition:all .3s}
+.navlinks .navcontact:hover{background:white;color:#111}
+.menu{display:none;background:none;color:white;border:1px solid var(--line);padding:9px 12px;cursor:pointer}
+
+/* Hero Section */
+.hero{min-height:100svh;position:relative;display:flex;align-items:center;overflow:hidden;background:#080808}
+.hero:before{content:"";position:absolute;width:min(74vw,900px);height:min(74vw,900px);right:-13%;top:0;background:radial-gradient(circle,rgba(178,178,166,.14),rgba(130,130,120,.04) 35%,transparent 68%);pointer-events:none}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,8,.96) 0%,rgba(8,8,8,.78) 45%,rgba(8,8,8,.2) 100%);pointer-events:none}
+.hero-grid{position:relative;z-index:3;display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:25px;padding:140px 0 100px}
+.eyebrow{font-size:.63rem;color:#aaa99f;display:flex;gap:12px;align-items:center}
+.eyebrow:before{content:"";width:30px;height:1px;background:#aaa99f}
+.hero h1{font-size:clamp(3.8rem,8.2vw,8.2rem);letter-spacing:-.095em;line-height:.86;margin:32px 0 26px;font-weight:700}
+.hero h1 .outline{display:block;color:transparent;-webkit-text-stroke:1px rgba(245,245,239,.75)}
+.hero h1 .solid{display:block}
+.hero-copy{font-size:.98rem;color:#aaa9a2;max-width:510px;line-height:1.65}
+.hero-copy strong{color:#f3f3ed;font-weight:600}
+.hero-actions{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.button{padding:13px 18px;border:1px solid rgba(255,255,255,.35);font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:inline-flex;gap:14px;align-items:center;transition:.3s;background:transparent;color:white}
+.button.primary{background:var(--white);color:#111;border-color:var(--white)}
+.button:hover{transform:translateY(-3px);background:#c9c9c0;color:#111;border-color:#c9c9c0}
+.hero-meta{display:flex;gap:25px;margin-top:55px;flex-wrap:wrap}
+.hero-meta span{font:.58rem "DM Mono",monospace;color:#77776f;text-transform:uppercase;letter-spacing:.12em}
+
+/* 3D Interactive Metal Canvas */
+.hero-art{height:520px;position:relative;display:grid;place-items:center;z-index:2}
+.hero-art canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.hero-art canvas:active{cursor:grabbing}
+.art-ring{position:absolute;width:370px;height:370px;border:1px solid rgba(230,230,220,.22);border-radius:50%;transform:rotateX(67deg) rotateZ(-25deg);box-shadow:0 0 90px rgba(240,240,230,.04),inset 0 0 70px rgba(240,240,230,.025)}
+.art-ring:before,.art-ring:after{content:"";position:absolute;inset:35px;border:1px solid rgba(230,230,220,.16);border-radius:50%}
+.art-ring:after{inset:75px;border-style:dashed}
+.art-caption{position:absolute;bottom:9%;right:2%;font:.57rem "DM Mono",monospace;color:#77776f;letter-spacing:.12em;text-transform:uppercase}
+.hero-index{position:absolute;right:32px;bottom:32px;z-index:4;font:.6rem "DM Mono",monospace;color:#666;letter-spacing:.12em}
+.scroll{position:absolute;z-index:4;bottom:30px;left:32px;font:.58rem "DM Mono",monospace;color:#777;letter-spacing:.15em;text-transform:uppercase}
+
+/* Layout Sections */
+.section{padding:120px 0}
+.light{background:var(--paper);color:var(--ink)}
+.dark{background:#0a0a0a;color:var(--white)}
+.section-top{display:flex;justify-content:space-between;align-items:flex-end;gap:25px;margin-bottom:55px}
+.section-id{font:.62rem "DM Mono",monospace;color:#85857d;letter-spacing:.13em;text-transform:uppercase}
+.light .section-id{color:#77776f}
+.section-title{font-size:clamp(2.8rem,6vw,5.6rem);line-height:.92;letter-spacing:-.085em;font-weight:700;margin:17px 0 0}
+.section-intro{max-width:380px;color:#85857d;font-size:.86rem;margin:0;line-height:1.6}
+.light .section-intro{color:#66665f}
+
+/* About Section */
+.about-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:90px}
+.about-mark{min-height:340px;background:#171717;color:#f0efe9;display:flex;flex-direction:column;justify-content:space-between;padding:26px;position:relative;overflow:hidden}
+.about-mark:after{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(255,255,255,.25);border-radius:50%;right:-80px;top:55px;box-shadow:0 0 0 25px rgba(255,255,255,.025),0 0 0 55px rgba(255,255,255,.02)}
+.mark{font-size:5.8rem;line-height:1;letter-spacing:-.12em;font-weight:800}
+.mark small{font-size:2rem;color:#9c9c93}
+.about-mark .micro{font-size:.58rem;color:#9c9c93;line-height:1.9}
+.about-text h3{font-size:1.6rem;letter-spacing:-.05em;margin:0 0 18px}
+.about-text p{color:#66665f;font-size:.9rem;margin:0 0 16px}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 30px;margin-top:32px}
+.fact{border-top:1px solid var(--darkline);padding-top:13px}
+.fact span{display:block;font:.58rem "DM Mono",monospace;color:#88877f;text-transform:uppercase;letter-spacing:.12em}
+.fact strong{display:block;font-size:.84rem;margin-top:5px}
+
+/* Projects Section */
+.project-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filter{background:transparent;border:1px solid rgba(255,255,255,.2);color:#aaa;padding:9px 13px;font:.58rem "DM Mono",monospace;letter-spacing:.1em;cursor:pointer;transition:.25s}
+.filter.active,.filter:hover{background:#eae9e2;color:#111;border-color:#eae9e2}
+.project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.project{min-height:350px;padding:28px;background:#141414;border:1px solid rgba(255,255,255,.09);display:flex;flex-direction:column;position:relative;overflow:hidden;transition:.4s}
+.project:hover{background:#1c1c1b;border-color:rgba(255,255,255,.35);transform:translateY(-5px)}
+.project:after{content:"";position:absolute;width:230px;height:230px;right:-115px;top:-120px;border:1px solid rgba(255,255,255,.14);border-radius:50%;box-shadow:0 0 0 30px rgba(255,255,255,.02),0 0 0 60px rgba(255,255,255,.015)}
+.project-head{display:flex;justify-content:space-between;align-items:center}
+.project-index,.project-type{font:.58rem "DM Mono",monospace;color:#8e8e85;letter-spacing:.12em;text-transform:uppercase}
+.project h3{font-size:1.7rem;line-height:1.08;letter-spacing:-.06em;margin:50px 0 13px;max-width:450px}
+.project p{color:#9a9a91;font-size:.82rem;max-width:470px;margin:0 0 23px}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}
+.tag{font-size:.55rem;color:#c6c6bd;border:1px solid rgba(255,255,255,.16);padding:6px 8px}
+.project-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.12);padding-top:15px;margin-top:24px}
+.project-bottom span{font:.56rem "DM Mono",monospace;color:#77776f;text-transform:uppercase}
+.details{border:0;background:none;color:#f1f1ea;font:.65rem "DM Mono",monospace;cursor:pointer;letter-spacing:.1em;transition:color .25s}
+.details:hover{color:#aaa99f}
+
+/* Certificates Section Gallery */
+.certificate-layout{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:20px}
+.certificate{background:#e7e6df;padding:28px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;position:relative;border:1px solid rgba(15,15,15,.12);border-radius:2px;transition:all .35s cubic-bezier(.16,1,.3,1)}
+.certificate:hover{transform:translateY(-6px);background:#fbfbf7;border-color:rgba(15,15,15,.35);box-shadow:0 16px 36px rgba(0,0,0,.07)}
+.cert-top{display:flex;justify-content:space-between;align-items:center;font:.58rem "DM Mono",monospace;color:#77766f;text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px}
+.cert-badge{font-size:.54rem;padding:3px 8px;border:1px solid rgba(15,15,15,.15);background:rgba(15,15,15,.04);color:#333;border-radius:2px}
+.cert-symbol{font-family:"DM Mono",monospace;font-size:2.2rem;line-height:1;color:#aaa99e;letter-spacing:-.08em;margin:10px 0 6px;font-weight:700}
+.certificate h3{font-size:1.3rem;letter-spacing:-.04em;line-height:1.2;margin:8px 0 6px;color:#111;font-weight:700}
+.cert-desc{font-size:.8rem;color:#66665f;margin:0 0 16px;line-height:1.5}
+.cert-meta{display:flex;flex-wrap:wrap;gap:12px;font:.57rem "DM Mono",monospace;color:#77766f;text-transform:uppercase;letter-spacing:.08em;padding-top:10px;border-top:1px solid rgba(15,15,15,.1);margin-bottom:18px}
+.cert-footer{margin-top:auto}
+.cert-button{font:.62rem "DM Mono",monospace;text-transform:uppercase;letter-spacing:.1em;color:#111;display:inline-flex;align-items:center;gap:8px;font-weight:600;padding:10px 14px;border:1px solid rgba(15,15,15,.25);background:transparent;transition:all .25s ease;text-decoration:none}
+.cert-button:hover{background:#111;color:#f7f7f3;border-color:#111}
+.cert-button span{transition:transform .25s ease}
+.cert-button:hover span{transform:translate(2px,-2px)}
+
+/* Skills Section */
+.skills-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:80px}
+.skills-note{color:#92928a;font-size:.88rem;max-width:340px}
+.skill-groups{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.skill-group{border-top:1px solid rgba(255,255,255,.24);padding:19px 0}
+.skill-group h3{font:.6rem "DM Mono",monospace;color:#a6a69e;text-transform:uppercase;letter-spacing:.12em;margin:0 0 14px}
+.skill-list{display:flex;gap:7px;flex-wrap:wrap}
+.skill-list span{padding:7px 10px;border:1px solid rgba(255,255,255,.14);color:#d0d0c8;font-size:.73rem}
+
+/* Learning Direction Path */
+.path{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--darkline)}
+.path-item{padding:20px 16px 0 0;position:relative}
+.path-item:before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;background:#111;border-radius:50%}
+.path-item span{font:.57rem "DM Mono",monospace;color:#818078;text-transform:uppercase;letter-spacing:.1em}
+.path-item h3{font-size:.95rem;letter-spacing:-.04em;margin:14px 0 7px;font-weight:700}
+.path-item p{font-size:.73rem;color:#72716a;margin:0;line-height:1.4}
+
+/* Contact Section */
+.contact{background:#e7e6de;color:#111;padding:105px 0}
+.contact-grid{display:grid;grid-template-columns:1fr auto;align-items:end;gap:30px}
+.contact h2{font-size:clamp(3rem,7vw,6.5rem);line-height:.88;letter-spacing:-.09em;margin:20px 0}
+.contact p{color:#68685f;max-width:480px;font-size:.88rem}
+.contact-actions{display:flex;flex-direction:column;gap:12px;min-width:210px}
+.contact .button{border-color:#171717;color:#111}
+.contact .button.primary{background:#111;color:#f3f2ec}
+.contact .button:hover{background:#bcbcb3;color:#111;border-color:#bcbcb3}
+
+/* Footer */
+footer{padding:27px 0;background:#080808;color:#77776f;font:.56rem "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* Modal Dialog */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);backdrop-filter:blur(12px);z-index:100;padding:20px;align-items:center;justify-content:center}
+.modal-bg.open{display:flex}
+.modal{background:#f0efe9;color:#111;width:min(760px,100%);max-height:88vh;overflow:auto;padding:32px;position:relative}
+.modal-close{float:right;border:1px solid #aaa;background:none;padding:8px 12px;cursor:pointer;font-family:"DM Mono",monospace}
+.modal h2{font-size:2.2rem;line-height:1.05;letter-spacing:-.07em;margin:22px 0 12px}
+.modal p{font-size:.85rem;color:#66665f}
+.modal-part{padding:15px 0;border-top:1px solid rgba(0,0,0,.15)}
+.modal-part h4{font:.58rem "DM Mono",monospace;text-transform:uppercase;letter-spacing:.12em;color:#777;margin:0 0 7px}
+.modal a{color:#111;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+
+/* Scroll Reveal Animations */
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.hero .reveal{opacity:1;transform:none}
+
+/* Responsive Media Queries */
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr .8fr}
+  .hero-art{height:400px}
+  .art-ring{width:290px;height:290px}
+  .about-grid,.skills-layout{grid-template-columns:1fr;gap:35px}
+  .about-mark{min-height:250px}
+  .path{grid-template-columns:repeat(3,1fr);gap:25px}
+  .section{padding:90px 0}
+}
+@media(max-width:650px){
+  .wrap{width:calc(100% - 36px)}
+  header{height:66px}
+  .menu{display:block}
+  .navlinks{display:none;position:absolute;top:65px;left:0;right:0;background:#0c0c0c;padding:22px 20px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
+  .navlinks.open{display:flex}
+  .hero-grid{grid-template-columns:1fr;padding:125px 0 85px}
+  .hero h1{font-size:clamp(3.4rem,16vw,5.5rem)}
+  .hero-art{height:330px;margin-top:20px}
+  .art-ring{width:250px;height:250px}
+  .hero-meta{margin-top:35px;gap:13px}
+  .scroll{left:18px;bottom:15px}
+  .hero-index{right:18px;bottom:15px}
+  .section{padding:78px 0}
+  .section-top{display:block;margin-bottom:35px}
+  .section-intro{margin-top:18px}
+  .project-grid,.certificate-layout,.skill-groups,.facts{grid-template-columns:1fr}
+  .project{min-height:320px}
+  .project h3{margin-top:36px}
+  .path{grid-template-columns:repeat(2,1fr);gap:25px}
+  .contact{padding:80px 0}
+  .contact-grid{grid-template-columns:1fr}
+  .contact-actions{flex-direction:row;flex-wrap:wrap}
+  .modal{padding:23px}
+  .foot{display:block}
+  .foot span{display:block;margin:7px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .project,.button,.certificate{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="noise" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#home" class="logo">NR<span> / PORTFOLIO</span></a>
+    <nav class="navlinks" id="navlinks">
+      <a href="#about">ABOUT</a>
+      <a href="#work">WORK</a>
+      <a href="#certificates">CERTIFICATES</a>
+      <a href="#skills">SKILLS</a>
+      <a href="#journey">DIRECTION</a>
+      <a href="#contact" class="navcontact">CONTACT ↗</a>
+    </nav>
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="navlinks" aria-label="Toggle navigation menu">MENU</button>
+  </div>
+</header>
+
+<main>
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">COMPUTER SCIENCE · AI & MACHINE LEARNING</div>
+        <h1>
+          <span class="solid">Navadeep</span>
+          <span class="outline">Reddy</span>
+          <span class="solid">Palleboina.</span>
+        </h1>
+        <p class="hero-copy">B.Tech CSE (AI &amp; ML) student at <strong>Dhanekula Institute of Engineering &amp; Technology</strong>, building practical skills in Python, data analysis, and machine learning. Focused on the foundations of Machine Learning Engineering, with Generative AI as a longer-term direction.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#work">Explore selected work <span>↘</span></a>
+          <a class="button" href="https://github.com/navdeepreddy07" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="button" href="https://www.linkedin.com/in/navadeep-palleboina-7b91803b0/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+        <div class="hero-meta">
+          <span>B.Tech CSE (AI & ML)</span>
+          <span>Class of 2029</span>
+          <span>DIET, India</span>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="art-ring"></div>
+        <canvas id="metalCanvas" role="img" aria-label="Abstract animated metallic sculpture. Animation pauses when reduced motion is enabled or the tab is hidden."></canvas>
+        <div class="art-caption">Interactive form / drag to explore</div>
+      </div>
+    </div>
+
+    <div class="scroll">SCROLL TO DISCOVER ↓</div>
+    <div class="hero-index">01 — 06</div>
+  </section>
+
+  <!-- About Section -->
+  <section class="section light" id="about">
+    <div class="wrap">
+      <div class="section-top reveal">
+        <div>
+          <div class="section-id">01 / A LITTLE ABOUT ME</div>
+          <h2 class="section-title">Curiosity.<br>Then creation.</h2>
+        </div>
+        <p class="section-intro">I believe the best way to understand technology is to build with it, test it, and learn from the result.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-mark reveal">
+          <div class="mark">NR<small>.</small></div>
+          <div class="micro">NAVADEEP REDDY PALLEBOINA<br>COMPUTER SCIENCE & ENGINEERING<br>ARTIFICIAL INTELLIGENCE & MACHINE LEARNING</div>
+        </div>
+
+        <div class="about-text reveal">
+          <h3>Learning the foundations of intelligent systems.</h3>
+          <p>I'm pursuing a B.Tech in Computer Science and Engineering (AI & ML) at Dhanekula Institute of Engineering & Technology, with an expected graduation year of 2029.</p>
+          <p>My current focus is building strong foundations in Python, data analysis, and machine learning through hands-on projects. My long-term direction is Generative AI engineering, built on a clear understanding of the fundamentals.</p>
+
+          <div class="facts">
+            <div class="fact">
+              <span>Education</span>
+              <strong>B.Tech CSE (AI & ML)</strong>
+            </div>
+            <div class="fact">
+              <span>Institution</span>
+              <strong>Dhanekula Institute of Engineering & Technology</strong>
+            </div>
+            <div class="fact">
+              <span>Graduation</span>
+              <strong>Expected 2029</strong>
+            </div>
+            <div class="fact">
+              <span>Career Goal</span>
+              <strong>Generative AI Engineer</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section class="section dark" id="work">
+    <div class="wrap">
+      <div class="section-top reveal">
+        <div>
+          <div class="section-id">02 / SELECTED PROJECTS</div>
+          <h2 class="section-title">Things I've<br>been building.</h2>
+        </div>
+        <p class="section-intro">Data analysis and machine learning projects built as part of my learning journey. Open each case study for methods, outcomes, and limitations.</p>
+      </div>
+
+      <div class="project-filters reveal">
+        <button class="filter active" data-filter="all" aria-pressed="true">ALL PROJECTS</button>
+        <button class="filter" data-filter="Data Analysis" aria-pressed="false">DATA ANALYSIS</button>
+        <button class="filter" data-filter="Machine Learning" aria-pressed="false">MACHINE LEARNING</button>
+      </div>
+
+      <div class="project-grid" id="projectGrid"></div>
+    </div>
+  </section>
+
+  <!-- Certificates Section -->
+  <section class="section light" id="certificates">
+    <div class="wrap">
+      <div class="section-top reveal">
+        <div>
+          <div class="section-id">03 / CREDENTIALS</div>
+          <h2 class="section-title">Learning,<br>recognized.</h2>
+        </div>
+        <p class="section-intro">Verified courses, technical skill assessments, and hackathon participation credentials supporting my computer science and AI journey.</p>
+      </div>
+
+      <div class="certificate-layout reveal">
+
+        <!-- Certificate 1: Python Libraries for Data Science -->
+        <article class="certificate">
+          <div class="cert-top">
+            <span class="cert-issuer">SIMPLILEARN</span>
+            <span class="cert-badge">COURSE CERTIFICATE</span>
+          </div>
+          <div>
+            <div class="cert-symbol">PY</div>
+            <h3>Python Libraries for Data Science</h3>
+            <p class="cert-desc">Issued to Palleboina Navadeep Reddy for completing foundational data science library training in Python.</p>
+            <div class="cert-meta">
+              <span>Issuer: Simplilearn</span>
+              <span>Date: Nov 27, 2026</span>
+              <span>Certificate code: 11090209</span>
+            </div>
+          </div>
+          <div class="cert-footer">
+            <a class="cert-button" href="C:\Users\Admin\Downloads\portfolio-updated\portfolio-updated\simplilearn-python-libraries.pdf" target="_blank" rel="noopener">
+              View Certificate PDF <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Certificate 2: SQL (Basic) -->
+        <article class="certificate">
+          <div class="cert-top">
+            <span class="cert-issuer">HACKERRANK</span>
+            <span class="cert-badge">SKILL ASSESSMENT</span>
+          </div>
+          <div>
+            <div class="cert-symbol">SQL</div>
+            <h3>SQL (Basic)</h3>
+            <p class="cert-desc">Standard skill assessment covering fundamental SQL query logic, data filtering, joins, and table manipulation.</p>
+            <div class="cert-meta">
+              <span>Issuer: HackerRank</span>
+              <span>Date: Sep 19, 2026</span>
+              <span>ID: 332CA57577D5</span>
+            </div>
+          </div>
+          <div class="cert-footer">
+            <a class="cert-button" href="certs/hackerrank-sql-basic.pdf" target="_blank" rel="noopener">
+              View Certificate PDF <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Certificate 3: MongoDB Basics for Students -->
+        <article class="certificate">
+          <div class="cert-top">
+            <span class="cert-issuer">MONGODB</span>
+            <span class="cert-badge">STUDENT SKILL</span>
+          </div>
+          <div>
+            <div class="cert-symbol">MDB</div>
+            <h3>MongoDB Basics for Students</h3>
+            <p class="cert-desc">Verification of foundational NoSQL database concepts, document modeling, and query execution.</p>
+            <div class="cert-meta">
+              <span>Issuer: MongoDB</span>
+              <span>Completed: Jul 31, 2026</span>
+            </div>
+          </div>
+          <div class="cert-footer">
+            <a class="cert-button" href="certs/mongodb-basics.webp" target="_blank" rel="noopener">
+              View Certificate Image <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Certificate 4: Smart India Hackathon 2026 -->
+        <article class="certificate">
+          <div class="cert-top">
+            <span class="cert-issuer">DIET</span>
+            <span class="cert-badge">PARTICIPATION</span>
+          </div>
+          <div>
+            <div class="cert-symbol">SIH</div>
+            <h3>Smart India Hackathon 2026</h3>
+            <p class="cert-desc">Certificate of Participation awarded for enthusiasm and technical contribution during Smart India Hackathon 2026.</p>
+            <div class="cert-meta">
+              <span>Organizer: DIET</span>
+              <span>Type: Participation</span>
+            </div>
+          </div>
+          <div class="cert-footer">
+            <a class="cert-button" href="certs/sih-2026.webp" target="_blank" rel="noopener">
+              View Certificate Image <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Certificate 5: Idea Hub 2K26 Event -->
+        <article class="certificate">
+          <div class="cert-top">
+            <span class="cert-issuer">DIET EDC-CELL</span>
+            <span class="cert-badge">PARTICIPATION</span>
+          </div>
+          <div>
+            <div class="cert-symbol">HUB</div>
+            <h3>Idea Hub 2K26 Event</h3>
+            <p class="cert-desc">Certificate of Participation issued by EDC-Cell at Dhanekula Institute of Engineering and Technology.</p>
+            <div class="cert-meta">
+              <span>Organizer: DIET EDC-Cell</span>
+              <span>Type: Participation</span>
+            </div>
+          </div>
+          <div class="cert-footer">
+            <a class="cert-button" href="certs/idea-hub-2k26.pdf" target="_blank" rel="noopener">
+              View Certificate PDF <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section class="section dark" id="skills">
+    <div class="wrap">
+      <div class="section-top reveal">
+        <div>
+          <div class="section-id">04 / TOOLKIT</div>
+          <h2 class="section-title">Tools of<br>the trade.</h2>
+        </div>
+        <p class="section-intro">A practical toolkit built through coursework, experiments, and project work. Still learning, always improving.</p>
+      </div>
+
+      <div class="skills-layout">
+        <p class="skills-note reveal">I focus on understanding the fundamentals and applying them to small, practical problems. The skills below reflect tools and concepts I've worked with, not expert-level claims.</p>
+
+        <div class="skill-groups reveal">
+          <div class="skill-group">
+            <h3>Programming & Data</h3>
+            <div class="skill-list">
+              <span>Python</span>
+              <span>SQL</span>
+              <span>Pandas</span>
+              <span>NumPy</span>
+              <span>Matplotlib</span>
+              <span>MySQL</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3>Machine Learning</h3>
+            <div class="skill-list">
+              <span>Linear Regression</span>
+              <span>KNN</span>
+              <span>SVM</span>
+              <span>Random Forest</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3>Tools & Workflow</h3>
+            <div class="skill-list">
+              <span>Git</span>
+              <span>GitHub</span>
+              <span>VS Code</span>
+              <span>Jupyter Notebook</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3>Exploring Next</h3>
+            <div class="skill-list">
+              <span>Deep Learning</span>
+              <span>Generative AI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Learning Direction / Journey -->
+  <section class="section light" id="journey">
+    <div class="wrap">
+      <div class="section-top reveal">
+        <div>
+          <div class="section-id">05 / LEARNING DIRECTION</div>
+          <h2 class="section-title">The next<br>frontier.</h2>
+        </div>
+        <p class="section-intro">A deliberate path toward building intelligent applications. Future stages are goals, not claims of completion.</p>
+      </div>
+
+      <div class="path">
+        <article class="path-item reveal">
+          <span>01 · Step</span>
+          <h3>Python</h3>
+          <p>Core syntax, logic, data structures.</p>
+        </article>
+
+        <article class="path-item reveal">
+          <span>02 · Step</span>
+          <h3>SQL</h3>
+          <p>Relational databases and querying.</p>
+        </article>
+
+        <article class="path-item reveal">
+          <span>03 · Step</span>
+          <h3>Data Analysis</h3>
+          <p>Exploratory data analysis & insight extraction.</p>
+        </article>
+
+        <article class="path-item reveal">
+          <span>04 · Current</span>
+          <h3>Machine Learning</h3>
+          <p>Algorithms, evaluation & experimentation.</p>
+        </article>
+
+        <article class="path-item reveal">
+          <span>05 · Next</span>
+          <h3>Deep Learning</h3>
+          <p>Neural networks and representation learning.</p>
+        </article>
+
+        <article class="path-item reveal">
+          <span>06 · Goal</span>
+          <h3>Generative AI</h3>
+          <p>Large language models & AI engineering.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <div class="section-id">06 / OPEN TO CONNECTIONS</div>
+        <h2>Let's make<br>something<br>meaningful.</h2>
+        <p>I'm interested in connecting with developers, engineering teams, and people working on practical technology projects and student opportunities.</p>
+      </div>
+
+      <div class="contact-actions">
+        <a class="button primary" href="https://www.linkedin.com/in/navadeep-palleboina-7b91803b0/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+        <a class="button" href="https://github.com/navdeepreddy07" target="_blank" rel="noopener">Explore GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Navadeep Reddy Palleboina</span>
+    <span>Made with curiosity & code</span>
+    <span><a href="#home">Back to top ↑</a></span>
+  </div>
+</footer>
+
+<!-- Case Study Modal -->
+<div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal" tabindex="-1">
+    <button class="modal-close" id="modalClose" aria-label="Close modal">CLOSE ×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+// Projects Data
+const projects=[
+  {
+    id:1,
+    title:"IPL Matches Data Analysis",
+    category:"Data Analysis",
+    desc:"Exploring match records to understand team performance, player awards, toss decisions, and match outcomes.",
+    tags:["Python","Pandas","NumPy"],
+    repo:"https://github.com/navdeepreddy07/pandas_folder",
+    src:"https://github.com/navdeepreddy07/pandas_folder/blob/master/IPL.MATCHES.PROJECT.py",
+    parts:[
+      ["Objective","Use IPL match records to answer questions about teams, players, tosses, and match outcomes."],
+      ["Workflow","Inspect and clean the dataset; calculate season-wise match counts, team wins, Player of the Match awards, toss decisions, run-margin and wicket-margin wins, D/L matches, and final winners."],
+      ["Outcome","The script computes descriptive summaries from the supplied dataset. It does not include chart-generation code."],
+      ["Limitations","This is descriptive analysis based on the supplied dataset, not a model that predicts future match outcomes."]
+    ]
+  },
+  {
+    id:2,
+    title:"Amazon Sales Data Analysis",
+    category:"Data Analysis",
+    desc:"A Pandas analysis of sales, order status, categories, states, SKUs, monthly activity, and fulfillment.",
+    tags:["Python","Pandas","Data Cleaning"],
+    repo:"https://github.com/navdeepreddy07/pandas_folder",
+    src:"https://github.com/navdeepreddy07/pandas_folder/blob/master/amazon_project_final_version.py",
+    parts:[
+      ["Objective","Summarize sales and order activity across categories, states, SKUs, months, and fulfillment methods."],
+      ["Workflow","Clean column names, convert dates, remove an unwanted column, and group by category, state, SKU, order status, fulfillment, month, and cancellations."],
+      ["Outcome","The script reports Amazon fulfillment at approximately 69.55% within this dataset only; this is not a universal Amazon statistic."],
+      ["Limitations","Dataset-specific descriptive analysis. The source script does not include chart-generation code."]
+    ]
+  },
+  {
+    id:3,
+    title:"Student Performance Prediction — Random Forest",
+    category:"Machine Learning",
+    desc:"A regression workflow estimating final mathematics grades from earlier academic and demographic information.",
+    tags:["Python","Scikit-learn","Random Forest","GridSearchCV"],
+    repo:"https://github.com/navdeepreddy07/random-forest-student-performance-prediction",
+    src:"https://github.com/navdeepreddy07/random-forest-student-performance-prediction",
+    parts:[
+      ["Dataset","UCI Student Performance Mathematics dataset: 395 records and 33 original columns. Eight selected inputs: studytime, failures, absences, G1, G2, age, Medu, and Fedu; target G3."],
+      ["Workflow","Feature selection, train/test split, Random Forest Regression, 5-fold GridSearchCV, OOB evaluation, feature importance, actual-versus-predicted comparison, and Joblib model saving."],
+      ["Reported metrics","Repository-reported test metrics: R² ≈ 0.870, MAE ≈ 1.09, RMSE ≈ 1.59. These have not been independently reproduced here."],
+      ["Limitations","G1 and G2 are model inputs. The model estimates final grades using earlier grading-period information; it is not a beginning-of-year prediction model."]
+    ]
+  },
+  {
+    id:4,
+    title:"Student Pass/Fail Prediction & Fine-Tuning",
+    category:"Machine Learning",
+    desc:"A small SVC classification experiment comparing GridSearchCV and RandomizedSearchCV.",
+    tags:["Python","Scikit-learn","SVC","Hyperparameter Tuning"],
+    repo:"https://github.com/navdeepreddy07/hyperparameters-fine-tuning",
+    src:"https://github.com/navdeepreddy07/hyperparameters-fine-tuning/blob/7336de3dd9b83594520e3360bddabcfe1b86ec65/fine_tuning.ipynb",
+    parts:[
+      ["Dataset","20 manually constructed rows with Study_Hours, Attendance, and Sleep_Hours as inputs and Pass/Fail as target."],
+      ["Workflow","Train/test split, StandardScaler, SVC, GridSearchCV, and RandomizedSearchCV."],
+      ["Reported result","The notebook reports 100% accuracy on an eight-row test set. Reported GridSearchCV settings: C=0.2, gamma=0.1, kernel=linear."],
+      ["Limitations","Only 20 manually constructed rows, including four minority-class samples. A five-fold CV warning was reported. This is a learning experiment, not a validated real-world prediction system."]
+    ]
+  }
+  ,
+  {
+    id:5,
+    title:"Student Marks Prediction — Linear Regression",
+    category:"Machine Learning",
+    desc:"A beginner regression project exploring the relationship between study hours and student marks.",
+    tags:["Python","Pandas","Scikit-learn","Linear Regression"],
+    repo:"https://github.com/navdeepreddy07/student-marks-prediction-linear-regression",
+    src:"https://github.com/navdeepreddy07/student-marks-prediction-linear-regression",
+    parts:[
+      ["Objective","Explore whether study hours can be used to estimate student marks with a simple Linear Regression model."],
+      ["Dataset","A small example dataset with study hours as the input feature and marks as the target."],
+      ["Workflow","Train/test split, model fitting, prediction, interpretation of the slope and intercept, and evaluation using MAE, MSE, and RMSE."],
+      ["Limitations","This is a small beginner learning project. Its results should not be treated as a reliable model of real-world student performance."]
+    ]
+  }
+
+];
+
+// Project Rendering & Filter
+const grid=document.getElementById('projectGrid');
+function renderProjects(filter='all'){
+  grid.innerHTML=projects.filter(p=>filter==='all'||p.category===filter).map(p=>`
+    <article class="project reveal in">
+      <div class="project-head">
+        <span class="project-index">CASE 0${p.id}</span>
+        <span class="project-type">${p.category}</span>
+      </div>
+      <h3>${p.title}</h3>
+      <p>${p.desc}</p>
+      <div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      <div class="project-bottom">
+        <span>Project notes & source</span>
+        <button class="details" data-project="${p.id}">VIEW CASE ↗</button>
+      </div>
+    </article>
+  `).join('')
+}
+renderProjects();
+
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filter').forEach(x=>{
+    x.classList.remove('active');
+    x.setAttribute('aria-pressed','false');
+  });
+  b.classList.add('active');
+  b.setAttribute('aria-pressed','true');
+  renderProjects(b.dataset.filter);
+}));
+
+// Project Modal Logic with keyboard focus management.
+const modalBg=document.getElementById('modalBg');
+const modal=document.querySelector('.modal');
+const modalClose=document.getElementById('modalClose');
+let modalTrigger=null;
+
+grid.addEventListener('click',e=>{
+  const btn=e.target.closest('[data-project]');
+  if(!btn)return;
+  const p=projects.find(x=>x.id===Number(btn.dataset.project));
+  if(!p)return;
+  modalTrigger=btn;
+  document.getElementById('modalContent').innerHTML=`
+    <div class="section-id">${p.category} / CASE 0${p.id}</div>
+    <h2 id="modalTitle">${p.title}</h2>
+    <p>${p.desc}</p>
+    ${p.parts.map(([a,b])=>`<section class="modal-part"><h4>${a}</h4><p>${b}</p></section>`).join('')}
+    <section class="modal-part">
+      <h4>Explore source</h4>
+      <p><a href="${p.src}" target="_blank" rel="noopener">Open source code ↗</a></p>
+      <p><a href="${p.repo}" target="_blank" rel="noopener">Open GitHub repository ↗</a></p>
+    </section>
+  `;
+  modalBg.classList.add('open');
+  document.body.style.overflow='hidden';
+  modalClose.focus();
+});
+
+function closeModal(){
+  if(!modalBg.classList.contains('open'))return;
+  modalBg.classList.remove('open');
+  document.body.style.overflow='';
+  if(modalTrigger)modalTrigger.focus();
+}
+modalClose.addEventListener('click',closeModal);
+modalBg.addEventListener('click',e=>{if(e.target===modalBg)closeModal()});
+document.addEventListener('keydown',e=>{
+  if(!modalBg.classList.contains('open'))return;
+  if(e.key==='Escape'){closeModal();return;}
+  if(e.key==='Tab'){
+    const focusable=[...modal.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])')];
+    if(!focusable.length){e.preventDefault();modal.focus();return;}
+    const first=focusable[0],last=focusable[focusable.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  }
+});
+
+// Responsive Mobile Menu
+const menu=document.getElementById('menu'),nav=document.getElementById('navlinks');
+menu.addEventListener('click',()=>{
+  let open=nav.classList.toggle('open');
+  menu.setAttribute('aria-expanded',open);
+  menu.textContent=open?'CLOSE':'MENU';
+});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  nav.classList.remove('open');
+  menu.textContent='MENU';
+  menu.setAttribute('aria-expanded','false');
+}));
+
+// Intersection Observer for Scroll Reveals
+const io=new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(e.isIntersecting){
+    e.target.classList.add('in');
+    io.unobserve(e.target);
+  }
+}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* Cinematic interactive metallic sculpture: procedural canvas */
+const canvas=document.getElementById('metalCanvas'),c=canvas.getContext('2d');
+let W=0,H=0,rot=0,px=0,py=0,tx=0,ty=0,raf=0,animating=false;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let verts=[],faces=[];
+
+function setup(){
+  const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
+  W=r.width;
+  H=r.height;
+  canvas.width=W*d;
+  canvas.height=H*d;
+  c.setTransform(d,0,0,d,0,0);
+  verts=[];
+  faces=[];
+  const n=170,g=Math.PI*(3-Math.sqrt(5));
+  for(let i=0;i<n;i++){
+    let y=1-(i/(n-1))*2,rr=Math.sqrt(1-y*y),a=g*i;
+    verts.push([Math.cos(a)*rr,y,Math.sin(a)*rr]);
+  }
+  for(let i=0;i<n;i++){
+    let nearest=[];
+    for(let j=0;j<n;j++){
+      if(i===j)continue;
+      let d=verts[i].reduce((s,v,k)=>s+(v-verts[j][k])**2,0);
+      nearest.push([d,j]);
+    }
+    nearest.sort((a,b)=>a[0]-b[0]);
+    nearest.slice(0,3).forEach(x=>{
+      if(i<x[1])faces.push([i,x[1]]);
+    });
+  }
+}
+
+function frame(){
+  c.clearRect(0,0,W,H);
+  rot+=reduced?0:.0025;
+  px+=(tx-px)*.035;
+  py+=(ty-py)*.035;
+  let s=Math.min(W,H)*.36,cx=W*.5,cy=H*.48;
+  let pts=verts.map(v=>{
+    let x=v[0]*Math.cos(rot)-v[2]*Math.sin(rot),z=v[0]*Math.sin(rot)+v[2]*Math.cos(rot),y=v[1];
+    let yy=y*Math.cos(py)-z*Math.sin(py),zz=y*Math.sin(py)+z*Math.cos(py);
+    let xx=x*Math.cos(px)-zz*Math.sin(px),zzz=x*Math.sin(px)+zz*Math.cos(px);
+    let k=3.4/(3.4-zzz*.7);
+    return{x:cx+xx*s*k,y:cy+yy*s*k,z:zzz};
+  });
+  c.lineWidth=.65;
+  faces.forEach(([a,b])=>{
+    let p=pts[a],q=pts[b],mid=(p.z+q.z)/2;
+    c.strokeStyle=`rgba(218,218,207,${.08+Math.max(0,mid)*.23})`;
+    c.beginPath();
+    c.moveTo(p.x,p.y);
+    c.lineTo(q.x,q.y);
+    c.stroke();
+  });
+  pts.forEach(p=>{
+    c.fillStyle=p.z>.15?'rgba(245,245,235,.8)':'rgba(145,145,136,.38)';
+    c.beginPath();
+    c.arc(p.x,p.y,p.z>.15?1.5:1,0,Math.PI*2);
+    c.fill();
+  });
+  let glow=c.createRadialGradient(cx-s*.18,cy-s*.28,2,cx,cy,s*1.15);
+  glow.addColorStop(0,'rgba(245,245,230,.15)');
+  glow.addColorStop(.5,'rgba(190,190,180,.045)');
+  glow.addColorStop(1,'rgba(0,0,0,0)');
+  c.fillStyle=glow;
+  c.beginPath();
+  c.arc(cx,cy,s*1.15,0,Math.PI*2);
+  c.fill();
+  if(animating&&!reduced&&!document.hidden)raf=requestAnimationFrame(frame);
+}
+
+function startCanvasAnimation(){
+  if(reduced||document.hidden||animating)return;
+  animating=true;
+  frame();
+}
+function stopCanvasAnimation(){
+  animating=false;
+  cancelAnimationFrame(raf);
+}
+
+canvas.addEventListener('pointermove',e=>{
+  const r=canvas.getBoundingClientRect();
+  tx=(e.clientX-r.left)/r.width-.5;
+  ty=(e.clientY-r.top)/r.height-.5;
+});
+canvas.addEventListener('pointerleave',()=>{tx=0;ty=0});
+addEventListener('resize',setup);
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)stopCanvasAnimation();
+  else startCanvasAnimation();
+});
+setup();
+if(reduced)frame();
+else startCanvasAnimation();
+</script>
+</body>
+</html>
